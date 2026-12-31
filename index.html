@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027</title>
+<meta name="claude:search" content="An animated New Year 2027 greeting card. Open the surprise, tap the sky for fireworks, release glowing lanterns and reveal wishes. A night-sky design with a midnight countdown.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#17124a;--deep:#090724;--gold:#ffc53d;--pink:#ff4f9a;--mint:#5ff2d0;--ink:#fff6e9;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:linear-gradient(var(--deep),var(--sky) 70%,#47205f) fixed;background-color:var(--deep);color:var(--ink);font-family:'Baloo 2',system-ui,sans-serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:24px}
+h1{font-size:clamp(2.8rem,12vw,6rem);line-height:1;margin:0;text-shadow:0 0 30px #ff4f9a99}
+.year{display:block;font-size:1.5em;color:var(--gold)}
+.year span{display:inline-block;animation:bob 1.8s ease-in-out infinite;animation-delay:calc(var(--i)*.15s)}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+p{font-size:1.25rem;max-width:32ch;margin:0;min-height:3.2em}
+button{font:800 1.1rem 'Baloo 2',system-ui,sans-serif;border:0;border-radius:99px;padding:12px 24px;background:var(--gold);color:#241246;cursor:pointer;transition:transform .15s}
+button:hover{transform:scale(1.08)}button:active{transform:scale(.95)}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+[hidden]{display:none!important}
+#gift{font-size:7rem;background:none;animation:shake 1.6s infinite}
+@keyframes shake{0%,60%,100%{transform:none}70%{transform:rotate(-12deg) scale(1.1)}80%{transform:rotate(12deg) scale(1.1)}90%{transform:rotate(-6deg)}}
+#card{animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
+#card{display:flex;flex-direction:column;align-items:center;gap:18px}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+#wish{font-size:1.4rem;color:var(--mint)}
+.lantern{position:fixed;bottom:-70px;width:42px;height:56px;border-radius:45% 45% 30% 30%;background:radial-gradient(circle at 50% 80%,#fff3a0,#ff8a2a 60%,#e8336d);box-shadow:0 0 30px #ff9a3c;pointer-events:none;animation:rise 7s ease-in forwards}
+@keyframes rise{to{transform:translate(var(--x),-120vh)}}
+.balloon{width:70px;height:86px;border-radius:50%;background:hsl(var(--h),90%,62%);box-shadow:inset -10px -10px 0 #0002;font-size:1.6rem;padding:0;animation:float 2.4s ease-in-out infinite}
+.balloon{position:relative;margin-bottom:26px}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:26px;background:#fff8}
+.balloon:disabled{animation:pop .5s;background:none;box-shadow:none;cursor:default;font-size:3.2rem;color:#fff;opacity:1}
+.balloon:disabled::after{display:none}
+#hi{font-size:3rem}
+.candle{font-size:2.8rem;background:none;padding:6px}
+h1{filter:drop-shadow(0 0 12px #ffc53d88)}
+h2{color:var(--gold);text-shadow:0 0 16px #ff4f9a}
+@keyframes float{50%{translate:0 -14px}}
+#note{font-size:1.4rem}
+h2{margin:12px 0 0}
+input{font:500 1.1rem 'Baloo 2',system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:2px solid var(--mint);background:var(--deep);color:var(--ink);max-width:100%}
+.flip{width:130px;height:150px;border-radius:20px;font-size:3rem;background:linear-gradient(145deg,#ff4f9a,#7b3ff2);color:#fff;box-shadow:0 0 22px #ff4f9a88;transition:transform .5s}
+.flip.on{font-size:1.2rem;background:linear-gradient(145deg,#ffc53d,#ff8a2a);color:#241246;transform:rotateY(360deg)}
+.flip:hover{transform:translateY(-8px)}.flip.on:hover{transform:rotateY(360deg) scale(1.08)}
+#love{font-size:4rem;background:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.shoot{position:fixed;width:120px;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,#fff);rotate:25deg;animation:shoot 1.2s ease-out forwards}
+@keyframes shoot{to{translate:240px 112px;opacity:0}}
+@media(prefers-reduced-motion:reduce){.shoot{display:none}}
+#card h1{background:linear-gradient(90deg,#ffc53d,#ff4f9a,#5ff2d0,#ffc53d) 0/300%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:shine 5s linear infinite}
+#card .year{color:var(--gold)}
+@keyframes shine{to{background-position:300%}}
+.twinkle{position:fixed;width:3px;height:3px;border-radius:50%;background:#fff;pointer-events:none;animation:twinkle 2s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.1;scale:2}}
+.confetti{position:fixed;top:-20px;width:9px;height:15px;z-index:4;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{translate:40px 110vh;rotate:720deg}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+#letter summary{cursor:pointer;list-style:none;background:var(--gold);color:#241246;border-radius:99px;padding:12px 24px;font-weight:800}
+#letter p{margin-top:14px;padding:24px;border-radius:18px;background:#fff6e9;color:#241246;box-shadow:0 0 30px #ffc53d88}
+#letter[open] p{animation:unfold .9s cubic-bezier(.2,1.4,.4,1);transform-origin:top}
+@keyframes unfold{from{opacity:0;transform:perspective(600px) rotateX(-90deg)}}
+.fly{position:fixed;bottom:-60px;font-size:3rem;z-index:4;pointer-events:none;rotate:-45deg}
+.spark{position:fixed;pointer-events:none;z-index:4;animation:spark .8s ease-out forwards}
+@keyframes spark{to{translate:0 30px;opacity:0;scale:.3}}
+@media(prefers-reduced-motion:reduce){.spark,.fly{display:none}}
+.heart{position:fixed;bottom:-40px;pointer-events:none;animation:up 8s linear forwards;opacity:.8}
+@keyframes up{50%{translate:30px -55vh}to{translate:-20px -115vh;opacity:0}}
+#wave span{display:inline-block;white-space:pre;color:var(--pink);animation:jump .6s both}
+@keyframes jump{from{opacity:0;transform:translateY(30px) scale(0)}60%{transform:translateY(-10px) scale(1.3)}}
+@media(prefers-reduced-motion:reduce){.heart{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}.lantern{display:none}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+    <audio id="bgMusic" loop>
+    <source src="./music.mp3" type="audio/mpeg">
+</audio>
+    
+  <div id="start">
+    <p>Someone special sent you a surprise.</p>
+    <button id="gift" aria-label="Open your surprise">🎁</button>
+    <p>Tap the gift to open it</p>
+  </div>
+  <div id="card" hidden>
+    <h1>Happy New Year <span class="year"><span style="--i:0">2</span><span style="--i:1">0</span><span style="--i:2">2</span><span style="--i:3">7</span></span></h1>
+    <div id="to" style="font-size:1.8rem;color:var(--pink)"></div>
+    <p id="msg"></p>
+    <div id="timer" style="font-size:2.4rem;font-weight:800;color:var(--gold)"></div>
+    <button id="lock">🔒 Midnight message</button>
+    <div class="row"><button id="music">🔊 Music on</button><button id="ten">⏱️ 10-second countdown</button></div>
+    <div id="big" aria-live="assertive" style="font-size:5rem;font-weight:800"></div>
+    <div class="row">
+      <button id="boom">Launch fireworks</button>
+      <button id="lamp">Release lanterns</button>
+      <button id="next">Show me a wish</button>
+    </div>
+    <p id="wish" aria-live="polite"></p>
+    <h2 id="wave" aria-live="off"></h2>
+    <div class="row"><button id="hug">🤗 Send a hug</button><button id="theme">🎨 Change the sky</button><button id="fortune">🔮 My 2027 fortune</button></div>
+    <p id="fun" aria-live="polite"></p>
+    <h2>A special balloon for you</h2>
+    <button class="balloon" id="hi" style="--h:330;width:110px;height:134px" aria-label="Pop the special balloon">💝</button>
+    <div id="hiText" aria-live="polite" style="font-size:4rem;font-weight:800;color:var(--gold)"></div>
+    <h2>Blow out the candles 🎂</h2>
+    <div class="row"><button class="candle" aria-label="Blow out candle 1">🕯️</button><button class="candle" aria-label="Blow out candle 2">🕯️</button><button class="candle" aria-label="Blow out candle 3">🕯️</button></div>
+    <p id="cake" aria-live="polite">Tap each flame and make a wish.</p>
+    <h2>Pop all 6 balloons 🎈</h2>
+    <div class="row" id="balloons"></div>
+    <p id="note" aria-live="polite">Each one hides a message for you.</p>
+    <h2>Make your 2027 wish</h2>
+    <div class="row"><input id="mine" maxlength="60" placeholder="Type your wish" aria-label="Your wish"><button id="send">Send it to the sky</button></div>
+    <p id="sent" aria-live="polite"></p>
+    <h2>Why you’re special 💌</h2>
+    <div class="row" id="flips"></div>
+    <h2>Hold the heart, my close one</h2>
+    <button id="love" aria-label="Hold to fill the close one meter">💗</button>
+    <p id="meter" aria-live="polite">0%</p>
+    <h2>Spin for your gift 🎁</h2>
+    <button id="spin">Spin</button>
+    <p id="prize" aria-live="polite" style="font-size:2rem"></p>
+    <h2>Will you stay with me in 2027?</h2>
+    <div class="row"><button id="yes">Yes 💖</button><button id="no" style="position:relative;transition:translate .2s">No 🙈</button></div>
+    <p id="ans" aria-live="polite"></p>
+    <details id="letter"><summary>💌 Open your letter</summary><p>My close one, thank you for every chat, every laugh and every time you stood by me. I wish you a year full of peace, success and happy surprises. 🌷</p></details>
+    <button id="rocket">🚀 Launch a rocket</button>
+    <button id="party">🎊 Confetti party</button>
+    <small>Tap anywhere in the sky ✨</small>
+  </div>
+  <div id="secret" role="dialog" aria-label="Midnight message" hidden style="position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;overflow:auto;background:#090724ee">
+    <h1>🎆 It’s 12! 🎆</h1>
+    <p id="late"></p>
+    <button id="close">Close</button>
+  </div>
+</main>
+<script>
+// ✏️ CHANGE THESE THREE LINES
+const TO = "My Close One";
+const FROM = "Someone who cares about you";
+const MESSAGE = "You make my life brighter. May this year bring you joy, good health and every dream you’re chasing. 💛";
+
+const $ = id => document.getElementById(id);
+const c = $("sky"), g = c.getContext("2d");
+let bits = [];
+function size(){c.width=innerWidth;c.height=innerHeight}
+size(); addEventListener("resize",size);
+function burst(x=Math.random()*c.width, y=Math.random()*c.height*.6){
+  const hue=Math.random()*360;
+  for(let i=0;i<80;i++){
+    const a=Math.random()*6.283, s=Math.random()*5+1;
+    bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,color:`hsl(${hue+Math.random()*40},100%,65%)`});
+  }
+}
+(function draw(){
+  g.clearRect(0,0,c.width,c.height);
+  bits=bits.filter(b=>b.life>0);
+  for(const b of bits){
+    b.x+=b.vx; b.y+=b.vy; b.vy+=.05; b.vx*=.98; b.life-=.012;
+    g.globalAlpha=Math.max(b.life,0); g.fillStyle=b.color;
+    g.beginPath(); g.arc(b.x,b.y,2.5,0,6.283); g.fill();
+  }
+  requestAnimationFrame(draw);
+})();
+const show=(n=5)=>{for(let i=0;i<n;i++)setTimeout(burst,i*300)};
+
+$("gift").onclick=()=>{
+  $("start").hidden=true; $("card").hidden=false;
+  $("to").textContent="To "+TO+",";
+  show(8);
+  const text=[...(MESSAGE+" — "+FROM)]; let i=0;
+  const t=setInterval(()=>{$("msg").textContent+=text[i++];if(i>=text.length)clearInterval(t)},45);
+};
+$("boom").onclick=()=>show(6);
+$("lamp").onclick=()=>{
+  for(let i=0;i<9;i++){
+    const l=document.createElement("div"); l.className="lantern";
+    l.style.left=Math.random()*90+"%"; l.style.animationDelay=Math.random()*2+"s";
+    l.style.setProperty("--x",(Math.random()*120-60)+"px");
+    document.body.append(l); setTimeout(()=>l.remove(),9500);
+  }
+};
+const wishes=["🌟 May your dreams take flight.","😊 May you laugh every single day.","💪 May you stay healthy and strong.","🏆 May your hard work bring success.","🤝 May we make many more memories together."];
+let w=0;
+$("next").onclick=()=>{$("wish").textContent=wishes[w++%wishes.length];burst()};
+addEventListener("pointerdown",e=>{if(!e.target.closest("button,input,summary"))burst(e.clientX,e.clientY)});
+
+// ✏️ Balloon messages: change them as you like
+const notes=["You are one of the best parts of my life 💛","Thank you for always being there 🤗","Your smile makes any day better 😊","I’m so proud of you 🌟","Here’s to more laughs together 😄","May 2027 be kind to you 🌸"];
+let popped=0;
+notes.forEach((n,i)=>{
+  const b=document.createElement("button");
+  b.className="balloon"; b.textContent="?"; b.setAttribute("aria-label","Balloon "+(i+1));
+  b.style.setProperty("--h",i*60); b.style.animationDelay=i*.3+"s";
+  b.onclick=e=>{
+    b.disabled=true; b.textContent=["😍","🤗","😊","🌟","😄","🌸"][i]; burst(e.clientX,e.clientY);
+    $("note").textContent=n;
+    if(++popped===notes.length){$("note").textContent=n+" 🎁 Secret message: I’m lucky to have you. Happy New Year!";show(10);$("lamp").click()}
+  };
+  $("balloons").append(b);
+});
+$("send").onclick=()=>{
+  const v=$("mine").value.trim();
+  if(!v){$("sent").textContent="Type a wish first ✍️";return}
+  $("sent").textContent="“"+v+"” is flying to the stars ✨";
+  $("mine").value=""; $("lamp").click(); show(4);
+};
+
+// ✏️ Message that opens at 12:00 AM
+const MIDNIGHT_MESSAGE=`Happy New Year! 🥳 I wanted to be the one wishing you right at 12. Thank you for being in my life. May 2027 be your happiest year yet. ❤️
+A MESSAGE FROM ME 💖
+hi pilla happy new year once again ,and mana journey start ayina date vachesi '4 october 2024' and nearly three years manam elagey unnamu wow really super 👀👀,and ah vacahai chala godavalu but inka algey unnamu and chala arguments kuda unnai i love it and inka ,
+cheppali antey neku chala sarulu kopam tepincha kuda but ayina nuvvu inka algey unnavu wow greate pilla and 
+and sry for everything e three yeras lo nenu neku chala kopam tepincha sry ey and 
+but one thing naku neku koapm tepinchali antey estam 😁😁.
+and thanku for giving more memories like late chats,secret sharings and always being suppoerted and inka fightings,and so onn...., neku enni times chiraku tepinchina nuvvu alsu vodalala ledhu papam ,chala sarulu neku kopam tepicha kada really sry ,
+and once again for giving more memories and thanku for sharing and being part of my life and in one word thanku 💖💖
+
+really sometimes nenu mana chats chaduvtu undey vadini previous chats and which makes me laugh and smile 😁
+ sare inka any way thaku so much neku nenu enta kopam tepinchina and chiraku tepinchina ,
+ nuvvu matram algey unnavu 🫶🏻
+ 
+ and e year motham nuvvu happy ganey unadali and no water should be in your eyes ,and appudu 
+ navutuney unadali happy ga unadali and inka snakes ki duram ga undu ,valu vachina antaga 
+ close avaku malla feel avutavu and inka appudu ne face meda ah simle algey undali 
+ and inka emundi abba 🤔🤔,ne goals ki nuvvu reach avvvali and ne dreams motham nijam avvali 💖💕.
+ 
+
+ E year kuda same nenu inka neku baga kopam tepista and aslu leave or vodalanu ,
+ kangaru emi padaka nuvvu enni times leave cehyi anna nenu nivvu vodalanu 😁😁,
+ and nuvvu kuda ready ga undu na meda kopam padaniki and chiraku kuda tepista and irritation to but make sure 
+ nuvvu ready ga unadli okay pilla 😁😁
+
+ and i will be always with u in ur happy and bad times ❤️
+
+ e year lo kuda same elagey untavu ani aslu vodalauvu ani anukuntunna 
+
+ e year lo 
+ 1.baga pogaru techuko inka 😁
+ 2.hair baga penchu👀
+ 3.na meda inka kopam padu but matalada kunda undakey 🥹
+ 4.baga healthy undali☺️
+ 5,baga tinali 👀
+ 6.baga enjoy cheyali👀 
+ 7.evari gurinchi patichukoka😎
+ 8.height perugu potti😁😁
+ 9.ne goals motham true cheyi❤️
+
+ and once again happpppy neeewwwww yearrrrrr potttttti😁💕
+
+ e yaer motham happy ga undali full ga appudu navutuney undali pillllllaa👀👀💖
+
+ `;
+$("hi").onclick=e=>{
+  const b=$("hi"); b.disabled=true; b.textContent="🥰";
+  $("hiText").textContent="Hiiii 👋"; show(6);
+  for(let i=0;i<20;i++)heart();
+};
+let out=0;
+document.querySelectorAll(".candle").forEach(k=>k.onclick=()=>{
+  k.disabled=true; k.textContent="💨";
+  if(++out===3){$("cake").textContent="🎉 Your wish is on its way!";show(8);$("lamp").click()}
+});
+
+const reasons=[["😊","Your smile"],["💛","Your kind heart"],["💪","Your strength"],["😂","Your laugh"]];
+reasons.forEach(([icon,text],i)=>{
+  const b=document.createElement("button");
+  b.className="flip"; b.textContent=icon; b.setAttribute("aria-label","Flip card "+(i+1));
+  b.onclick=()=>{
+    const on=b.classList.toggle("on");
+    b.textContent=on?text:icon; b.setAttribute("aria-label",on?text:"Flip card "+(i+1));
+    heart();
+  };
+  $("flips").append(b);
+});
+let fill=0,hold;
+const love=$("love"), stop=()=>{clearInterval(hold);hold=null};
+function start(){
+  if(hold)return; if(fill>=100)fill=0;
+  hold=setInterval(()=>{
+    fill+=2; $("meter").textContent=fill+"%"; love.style.scale=1+fill/120;
+    if(fill>=100){stop();$("meter").textContent="100% my close one 🥰";show(10);for(let i=0;i<30;i++)heart()}
+  },60);
+}
+love.onpointerdown=start;
+["pointerup","pointerleave","pointercancel","keyup","blur"].forEach(n=>love.addEventListener(n,stop));
+love.onkeydown=e=>{if(e.key===" "||e.key==="Enter")start()};
+setInterval(()=>{
+  const s=document.createElement("div"); s.className="shoot";
+  s.style.left=Math.random()*70+"%"; s.style.top=Math.random()*40+"%";
+  document.body.append(s); setTimeout(()=>s.remove(),1200);
+},2500);
+for(let i=0;i<60;i++){
+  const s=document.createElement("div"); s.className="twinkle";
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*2}s`;
+  document.body.prepend(s);
+}
+$("party").onclick=()=>{
+  for(let i=0;i<120;i++){
+    const p=document.createElement("div"); p.className="confetti";
+    p.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360},95%,62%);animation-delay:${Math.random()}s`;
+    document.body.append(p); setTimeout(()=>p.remove(),4200);
+  }
+  show(6);
+};
+$("rocket").onclick=()=>{
+  const r=document.createElement("div"); r.className="fly"; r.textContent="🚀";
+  const x=20+Math.random()*60; r.style.left=x+"%"; document.body.append(r);
+  r.animate([{translate:"0 0"},{translate:"0 -75vh"}],{duration:1200,easing:"ease-in",fill:"forwards"});
+  setTimeout(()=>{r.remove();for(let i=0;i<4;i++)burst(innerWidth*x/100+(Math.random()*120-60),innerHeight*.22)},1200);
+};
+let lastSpark=0;
+addEventListener("pointermove",e=>{
+  if(Date.now()-lastSpark<60)return; lastSpark=Date.now();
+  const s=document.createElement("div"); s.className="spark"; s.textContent="✨";
+  s.style.left=e.clientX+"px"; s.style.top=e.clientY+"px";
+  document.body.append(s); setTimeout(()=>s.remove(),800);
+});
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  const seen=new IntersectionObserver(list=>list.forEach(x=>{
+    if(x.isIntersecting){x.target.animate([{opacity:0,scale:.5},{opacity:1,scale:1}],{duration:600,easing:"cubic-bezier(.2,1.6,.4,1)"});seen.unobserve(x.target)}
+  }));
+  document.querySelectorAll("#card h2").forEach(h=>seen.observe(h));
+}
+const gifts=["🍫 A chocolate treat","🤗 One big hug","🎬 A movie night","🍕 A pizza party","☕ A coffee date","🎁 A surprise gift"];
+$("spin").onclick=()=>{
+  let n=0; $("spin").disabled=true;
+  const t=setInterval(()=>{
+    $("prize").textContent=gifts[Math.random()*gifts.length|0];
+    if(++n===20){clearInterval(t);$("spin").disabled=false;show(4)}
+  },100);
+};
+const run=()=>$("no").style.translate=`${Math.random()*160-80}px ${Math.random()*100-50}px`;
+$("no").onpointerenter=run; $("no").onclick=run;
+$("yes").onclick=()=>{$("ans").textContent="Yay! Best New Year ever 🥰";show(10);for(let i=0;i<30;i++)heart()};
+
+// Floating hearts
+function heart(x,size){
+  const h=document.createElement("div");
+  h.className="heart"; h.setAttribute("aria-hidden","true");
+  h.textContent=["❤️","💖","💛","💜","💕"][Math.random()*5|0];
+  h.style.left=x??Math.random()*95+"%"; h.style.fontSize=(size??14+Math.random()*24)+"px";
+  document.body.append(h); setTimeout(()=>h.remove(),8000);
+}
+setInterval(heart,600);
+
+// ✏️ Animated messages
+const lines=["You are special 💖","Stay happy always 😊","Dream big in 2027 🚀","Together, always 🤝"];
+let li=0;
+function wave(){
+  $("wave").replaceChildren(...lines[li++%lines.length].split(" ").map((word,i)=>{
+    const s=document.createElement("span"); s.textContent=word+" "; s.style.animationDelay=i*.25+"s"; return s;
+  }));
+}
+wave(); setInterval(wave,3500);
+
+let hugs=0;
+$("hug").onclick=()=>{for(let i=0;i<25;i++)heart();$("fun").textContent=`🤗 ${++hugs} warm hug${hugs>1?"s":""} sent your way!`};
+const skies=[["#090724","#17124a"],["#1f0522","#5c1148"],["#021b22","#08475a"],["#06101f","#12356b"]];
+let sk=0;
+$("theme").onclick=()=>{const [a,b]=skies[++sk%skies.length];document.documentElement.style.setProperty("--deep",a);document.documentElement.style.setProperty("--sky",b)};
+const luck=["A happy surprise is coming your way 🎁","A trip you’ll never forget ✈️","A big win after your hard work 🏆","More laughter than ever 😂","A dream starting to come true 🌠"];
+$("fortune").onclick=()=>{$("fun").textContent="🔮 "+luck[Math.random()*luck.length|0];burst()};
+addEventListener("pointerdown",e=>{if(!e.target.closest("button,input"))heart(e.clientX+"px",32)});
+
+const midnight=new Date(2027,0,1,0,0,0);
+
+// Music: “Auld Lang Syne”, the traditional New Year tune, played by the browser
+
+// MP3 Music Player
+const bgMusic = $("bgMusic");
+let playing = false;
+
+function music(on) {
+    if (on) {
+        bgMusic.play()
+            .then(() => {
+                playing = true;
+                $("music").textContent = "🔊 Music on";
+            })
+            .catch(error => {
+                console.log("Audio error:", error);
+                $("music").textContent = "🎵 Play Music";
+                playing = false;
+            });
+    } else {
+        bgMusic.pause();
+        playing = false;
+        $("music").textContent = "🔇 Music off";
+    }
+}
+
+$("music").onclick = () => music(!playing);
+
+
+let opened=false;
+function openSecret(){$("late").textContent=MIDNIGHT_MESSAGE;$("secret").hidden=false;show(12);$("lamp").click()}
+$("close").onclick=()=>$("secret").hidden=true;
+$("lock").onclick=()=>{
+  if(new Date()>=midnight)openSecret();
+  else $("big").textContent="🤫";
+};
+$("ten").onclick=()=>{
+  let n=10; $("ten").disabled=true; $("big").textContent=n;
+  const t=setInterval(()=>{
+    $("big").textContent=--n||"🎉";
+    if(!n){clearInterval(t);$("ten").disabled=false;show(10)}
+  },1000);
+};
+function tick(){
+  const s=Math.floor((midnight-new Date())/1000);
+  const two=n=>String(n).padStart(2,"0");
+  $("timer").textContent=s>0?`${two(Math.floor(s/3600))} : ${two(Math.floor(s/60)%60)} : ${two(s%60)}`:"2027 is here! 🎉";
+  $("lock").textContent=s>0?"🔒 Message opens at 12:00 AM":"💌 Open midnight message";
+  if(s<=0&&!opened&&!$("card").hidden){opened=true;openSecret()}
+}
+tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
